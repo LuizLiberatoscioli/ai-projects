@@ -11,6 +11,4 @@ Abra `index.html` no navegador e escolha o modo de jogo.
 - Manipulação do DOM para atualizar o tabuleiro e o placar.
 - Controle de turnos e detecção de vitória ou empate.
 
-## Próxima melhoria
-
-Corrigir a alternância de turnos no modo contra o computador.
+No modo contra o computador, você joga com X e o computador responde com O.

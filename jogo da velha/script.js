@@ -18,6 +18,7 @@ let gameState = ["", "", "", "", "", "", "", "", ""];
 let gameActive = false;
 let scores = { X: 0, O: 0, draws: 0 };
 let gameMode = 'twoPlayers'; // 'single' or 'twoPlayers'
+let computerMoveTimer;
 
 const winningConditions = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8], // Linhas
@@ -56,6 +57,7 @@ function updateScoreboard() {
 }
 
 function restartGame() {
+    clearTimeout(computerMoveTimer);
     gameState = ["", "", "", "", "", "", "", "", ""];
     gameActive = true;
     currentPlayer = 'X';
@@ -73,7 +75,8 @@ function handleCellClick(e) {
     const clickedCell = e.target;
     const index = parseInt(clickedCell.getAttribute('data-index'));
 
-    if (gameState[index] !== "" || !gameActive) return;
+    if (gameState[index] !== "" || !gameActive ||
+        (gameMode === 'single' && currentPlayer === 'O')) return;
 
     makeMove(clickedCell, index);
 }
@@ -87,13 +90,11 @@ function makeMove(cell, index) {
         return; // Resultado já tratado dentro de checkResult
     }
 
-    // Alternar turno para modo Dois Jogadores
-    if (gameMode === 'twoPlayers') {
-        currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-        turnDisplay.innerHTML = `Turno: <span class="${currentPlayer.toLowerCase()}-turn">${currentPlayer}</span>`;
-    } else if (gameMode === 'single' && currentPlayer === 'X') {
-        // Se foi o turno do X, aguarda o computador mover como O
-        setTimeout(computerMove, 500);
+    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+    turnDisplay.innerHTML = `Turno: <span class="${currentPlayer.toLowerCase()}-turn">${currentPlayer}</span>`;
+
+    if (gameMode === 'single' && currentPlayer === 'O') {
+        computerMoveTimer = setTimeout(computerMove, 500);
     }
 }
 
@@ -156,6 +157,8 @@ function checkResult() {
 
 restartBtn.addEventListener('click', restartGame);
 backMenuBtn.addEventListener('click', () => {
+    clearTimeout(computerMoveTimer);
+    gameActive = false;
     gameArea.classList.add('hidden');
     mainMenu.classList.remove('hidden');
 });
