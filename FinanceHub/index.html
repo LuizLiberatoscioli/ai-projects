@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceHub | Dashboard Financeiro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">Finance<span>Hub</span></h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#dashboard" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#transactions"><i class="fas fa-exchange-alt"></i> Transações</a></li>
+                    <li><a href="#investments"><i class="fas fa-chart-line"></i> Investimentos</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">Dashboard</h1>
+                    <p class="subtitle">Resumo da sua saúde financeira</p>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name">Bem-vindo, Usuário</span>
+                        <span class="user-status">Online</span>
+                    </div>
+                    <button id="theme-toggle" class="btn-icon"><i class="fas fa-moon"></i></button>
+                </div>
+            </header>
+
+            <section class="dashboard-grid">
+                <!-- Cards de Indicadores -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue"><i class="fas fa-wallet"></i></div>
+                        <div class="stat-info">
+                            <span class="label">Patrimônio Total</span>
+                            <span class="value" id="total-wealth">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card income">
+                        <div class="stat-icon icon-green"><i class="fas fa-arrow-up"></i></div>
+                        <div class="stat-info">
+                            <span class="label">Receitas</span>
+                            <span class="value" id="total-income">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card expense">
+                        <div class="stat-icon icon-red"><i class="fas fa-arrow-down"></i></div>
+                        <div class="stat-info">
+                            <span class="label">Despesas</span>
+                            <span class="value" id="total-expense">R$ 0,00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card balance">
+                        <div class="stat-icon icon-blue"><i class="fas fa-scale-balanced"></i></div>
+                        <div class="stat-info">
+                            <span class="label">Saldo Disponível</span>
+                            <span class="value" id="available-balance">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de Gráficos -->
+                <div class="charts-row">
+                    <div class="chart-container main-chart">
+                        <h3>Evolução Financeira</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="mainChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-container side-chart">
+                        <h3>Distribuição de Investimentos</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="investmentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seção de Controle de Transações (Formulário e Lista) -->
+                <div class="content-row">
+                    <!-- Formulário de Transação -->
+                    <section class="transaction-form-card">
+                        <h3>Nova Transação</h3>
+                        <form id="transaction-form" class="compact-form">
+                            <div class="form-group">
+                                <label for="trans-desc">Descrição</label>
+                                <input type="text" id="trans-desc" placeholder="Ex: Aluguel, Salário..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="trans-category">Categoria</label>
+                                <select id="trans-category" required>
+                                    <option value="" disabled selected>Selecione...</option>
+                                    <option value="Salário">Salário</option>
+                                    <option value="Moradia">Moradia</option>
+                                    <option value="Alimentação">Alimentação</option>
+                                    <option value="Transporte">Transporte</option>
+                                    <option value="Lazer">Lazer</option>
+                                    <option value="Outros">Outros</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="trans-value">Valor (use negativo para despesa)</label>
+                                <input type="number" id="trans-value" step="0.01" placeholder="0.00" required>
+                            </div>
+                            <button type="button" id="add-transaction-btn" class="btn-primary">
+                                <i class="fas fa-plus"></i> Adicionar
+                            </button>
+                        </form>
+                    </section>
+
+                    <!-- Tabela de Transações -->
+                    <section class="transactions-list-card">
+                        <div class="card-header">
+                            <h3>Transações Recentes</h3>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-transactions" placeholder="Buscar...">
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Descrição</th>
+                                        <th>Categoria</th>
+                                        <th style="text-align: right;">Valor</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transaction-body">
+                                    <!-- Preenchido via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
