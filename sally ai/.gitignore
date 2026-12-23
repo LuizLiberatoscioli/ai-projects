@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.sqlite3*
+*.lnk
+.venv/
+audio-models/
